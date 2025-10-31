@@ -15,7 +15,7 @@ export class UsersService {
   createUser(user: CreateUserDto) {
     const newUser = {
       id: this.idCounter++,
-      username: user.username,
+      name: user.name,
       email: user.email,
     };
 
