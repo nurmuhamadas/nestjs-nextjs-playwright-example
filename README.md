@@ -1,135 +1,159 @@
-# Turborepo starter
+# NestJS and Next.js with Playwright E2E Testing
 
-This Turborepo starter is maintained by the Turborepo core team.
+This is a full-stack monorepo example featuring a Next.js frontend, a NestJS backend, and end-to-end (E2E) testing using Playwright. It demonstrates how to set up and run comprehensive E2E tests that cover both UI interactions and API endpoints.
 
-## Using this example
+## Project Structure
 
-Run the following command:
-
-```sh
-npx create-turbo@latest
-```
-
-## What's inside?
-
-This Turborepo includes the following packages/apps:
+This monorepo includes the following packages/apps:
 
 ### Apps and Packages
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+- `apps/web`: A [Next.js](https://nextjs.org/) frontend application
+- `apps/backend`: A [NestJS](https://nestjs.com/) backend API server
+- `packages/e2e`: Playwright-based end-to-end tests for both UI and API
 
 Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
 
 ### Utilities
 
-This Turborepo has some additional tools already setup for you:
+This monorepo has some additional tools already setup for you:
 
 - [TypeScript](https://www.typescriptlang.org/) for static type checking
 - [ESLint](https://eslint.org/) for code linting
 - [Prettier](https://prettier.io) for code formatting
+- [Turborepo](https://turborepo.com/) for task orchestration and caching
 
-### Build
+## Getting Started
 
-To build all apps and packages, run the following command:
+### Prerequisites
 
-```
-cd my-turborepo
+- Node.js >= 18
+- pnpm (recommended) or npm/yarn
 
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build
+### Installation
 
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build
-yarn dlx turbo build
-pnpm exec turbo build
-```
+1. Clone the repository:
 
-You can build a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
-
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build --filter=docs
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build --filter=docs
-yarn exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
+```sh
+git clone <repository-url>
+cd nestjs-nextjs-playwright
 ```
 
-### Develop
+2. Install dependencies:
 
-To develop all apps and packages, run the following command:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev
-yarn exec turbo dev
-pnpm exec turbo dev
+```sh
+pnpm install
 ```
 
-You can develop a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
+### Development
 
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev --filter=web
+Start both the frontend and backend in development mode:
 
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev --filter=web
-yarn exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
+```sh
+pnpm run dev
 ```
 
-### Remote Caching
+This will start:
 
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
+- Next.js app on `http://localhost:3000`
+- NestJS API on `http://localhost:8000`
 
-Turborepo can use a technique known as [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
+### Building
 
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
+Build all apps and packages:
 
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo login
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo login
-yarn exec turbo login
-pnpm exec turbo login
+```sh
+pnpm run build
 ```
 
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
+## End-to-End Testing with Playwright
 
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
+This project includes comprehensive E2E tests that validate both UI interactions and API functionality.
 
+### Running E2E Tests
+
+1. Make sure both frontend and backend are running (see Development section above)
+
+2. Run all E2E tests:
+
+```sh
+pnpm run test
 ```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo link
 
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo link
-yarn exec turbo link
-pnpm exec turbo link
+Or run tests for a specific package:
+
+```sh
+pnpm run test --filter=e2e
+```
+
+### Test Structure
+
+The E2E tests are organized into two main categories:
+
+#### UI Tests (`packages/e2e/tests/ui/`)
+
+Test user interface interactions in the browser:
+
+```typescript
+// Example: Home page navigation test
+test("Home page should has navigation links", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("h1")).toHaveText(
+    "NestJS and Next.js Playwright Example"
+  );
+  await expect(page.locator("nav a", { hasText: "Users" })).toBeVisible();
+  await expect(page.locator("nav a", { hasText: "Posts" })).toBeVisible();
+});
+```
+
+#### API Tests (`packages/e2e/tests/api/`)
+
+Test backend API endpoints directly:
+
+```typescript
+// Example: Users API test
+test("GET /users should return an array of users", async ({ request }) => {
+  const response = await request.get("/users");
+  expect(response.ok()).toBeTruthy();
+
+  const users = await response.json();
+  expect(users).toBeInstanceOf(Array);
+});
+
+test("POST /users should create a new user", async ({ request }) => {
+  const payload = {
+    name: "John Doe",
+    email: "john@example.com",
+  };
+  const response = await request.post("/users", {
+    data: payload,
+  });
+  expect(response.ok()).toBeTruthy();
+
+  const user = await response.json();
+  expect(user).toHaveProperty("name", payload.name);
+  expect(user).toHaveProperty("email", payload.email);
+});
+```
+
+### Playwright Configuration
+
+The tests are configured in `packages/e2e/playwright.config.ts` with separate projects for UI and API tests:
+
+- **UI Tests**: Run against `http://localhost:3000` (Next.js frontend)
+- **API Tests**: Run against `http://localhost:8000` (NestJS backend)
+
+### Viewing Test Results
+
+After running tests, view the HTML report:
+
+```sh
+npx playwright show-report
 ```
 
 ## Useful Links
 
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.com/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.com/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.com/docs/reference/configuration)
-- [CLI Usage](https://turborepo.com/docs/reference/command-line-reference)
+- [Next.js Documentation](https://nextjs.org/docs)
+- [NestJS Documentation](https://docs.nestjs.com/)
+- [Playwright Documentation](https://playwright.dev/docs/intro)
+- [Turborepo Documentation](https://turborepo.com/docs)
